@@ -1,0 +1,105 @@
+/* src/assets/css/modern-dashboard.css */
+
+/* --- Biến Màu Chủ Đạo --- */
+:root {
+    --primary-blue: #007bff; /* Màu xanh chính của Bootstrap */
+    --primary-dark: #212529; /* Gần như đen */
+    --secondary-gray: #6c757d; /* Xám phụ */
+    --light-bg: #f8f9fa; /* Nền rất nhẹ */
+    --card-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); /* Bóng nhẹ */
+    --sidebar-width: 260px;
+}
+
+/* --- Thiết lập Chung --- */
+body {
+    background-color: var(--light-bg);
+}
+
+/* --- Layout Wrapper --- */
+#wrapper {
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* --- Sidebar --- */
+#sidebar-wrapper {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    background-color: white;
+    box-shadow: var(--card-shadow);
+    z-index: 1030;
+    transition: margin 0.3s ease;
+}
+
+.sidebar-heading {
+    padding: 1.5rem 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.nav-link-modern {
+    color: var(--secondary-gray) !important;
+    padding: 0.75rem 1.5rem;
+    transition: background-color 0.2s, color 0.2s;
+    border-left: 5px solid transparent;
+}
+
+.nav-link-modern:hover {
+    color: var(--primary-dark) !important;
+    background-color: var(--light-bg);
+}
+
+.nav-link-modern.router-link-active {
+    color: var(--primary-blue) !important;
+    background-color: var(--light-bg);
+    border-left: 5px solid var(--primary-blue); /* Điểm nhấn hiện đại */
+    font-weight: 600;
+}
+
+/* --- Header --- */
+.modern-header {
+    background-color: white;
+    border-bottom: 1px solid #dee2e6;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Main Content --- */
+#page-content-wrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+}
+
+/* --- Cards (Thẻ) --- */
+.card-modern {
+    border: none;
+    border-radius: 0.5rem;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s;
+}
+
+.card-modern:hover {
+    transform: translateY(-2px); /* Hiệu ứng nổi nhẹ */
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+}
+
+/* --- Responsive Toggle --- */
+@media (max-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: calc(-1 * var(--sidebar-width));
+        position: fixed;
+        height: 100vh;
+    }
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: 0;
+    }
+    #page-content-wrapper {
+        width: 100%;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
